@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #050a0f;
+  --deep-navy: #0a192f;
+  --holographic-cyan: #00f3ff;
+  --holographic-amber: #ffb800;
+  --holographic-magenta: #ff00ff;
+  --crt-glow: rgba(0, 243, 255, 0.15);
+}
+
+body {
+  background-color: var(--obsidian);
+  color: var(--holographic-cyan);
+  font-family: 'Courier New', Courier, monospace;
+  overflow: hidden;
+}
+
+.crt-scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.mission-control-border {
+  border: 2px solid var(--holographic-cyan);
+  box-shadow: 0 0 15px var(--crt-glow), inset 0 0 10px var(--crt-glow);
+}
+
+.glitch-text {
+  text-shadow: 2px 0 var(--holographic-magenta), -2px 0 var(--holographic-amber);
+  animation: glitch 1s linear infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
